@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20种化工核心工艺流程3D可视化</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #fff;
+      color: #333;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    img { max-width: 100% !important; height: auto !important; }
+  </style>
+</head>
+<body>
+  <section style="max-width: 680px; margin: 0 auto; padding: 20px 16px;">
+
+    <!-- 文章头部 -->
+    <section style="text-align: center; margin-bottom: 30px;">
+      <section style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2px 20px; border-radius: 20px; margin-bottom: 16px;">
+        <span style="color: #fff; font-size: 12px; letter-spacing: 2px;">流程行业技术可视化</span>
+      </section>
+      <h1 style="font-size: 22px; color: #1a1a2e; line-height: 1.5; font-weight: bold; margin-bottom: 10px;">
+        20种化工核心工艺流程<br/>3D工业灰写实可视化
+      </h1>
+      <p style="font-size: 13px; color: #9ca3af; margin-bottom: 6px;">
+        从传统P&ID图纸到沉浸式3D工业摄影级渲染
+      </p>
+      <p style="font-size: 12px; color: #d1d5db;">
+        2026年03月12日 · AI3DTU
+      </p>
+    </section>
+
+    <!-- 引言 -->
+    <section style="background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%); border-radius: 10px; padding: 18px 20px; margin-bottom: 30px; border: 1px solid #e0e7ff;">
+      <p style="font-size: 14px; color: #374151; line-height: 1.9; text-align: justify;">
+        化工工艺流程图（PFD/P&ID）是工程师的核心语言，但传统的二维黑白线图对非专业人员而言晦涩难懂。本文运用<strong style="color: #4f46e5;">AI 3D可视化技术</strong>，将20种最重要的化工核心工艺流程图转化为<strong style="color: #4f46e5;">工业灰写实风格</strong>的3D渲染图——保留完整的设备布局与管道走向，同时用金属银灰质感、彩色管道编码和内部介质可视化，让每一张工艺图都如同工业摄影大片。
+      </p>
+    </section>
+
+    <!-- 声明 -->
+    <section style="background: #fffbeb; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; border: 1px solid #fde68a;">
+      <p style="font-size: 12px; color: #92400e; line-height: 1.8; text-align: justify; margin: 0;">
+        <strong>声明：</strong>本文3D可视化图片由 <a href="https://ai3dtu.com/" style="color: #4f46e5; text-decoration: none;">AI3DTU</a> AI辅助生成，可能存在标注、布局等方面的偏差，因此将原始工艺流程图一并附上，请读者仔细鉴别，仅供参考，不作为工程设计依据。原始流程图均来源于网络，如有侵权请联系删除。转载请注明出处。
+      </p>
+    </section>
+
+    <!-- 目录 -->
+    <section style="background: #f9fafb; border-radius: 8px; padding: 16px 20px; margin-bottom: 30px;">
+      <p style="font-size: 15px; font-weight: bold; color: #1a1a2e; margin-bottom: 10px;">📋 目录</p>
+      <section style="columns: 2; column-gap: 16px;">
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">01. 合成氨工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">02. 乙烯裂解工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">03. 常减压蒸馏工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">04. 催化裂化工艺(FCC)</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">05. 煤气化工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">06. 甲醇合成工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">07. 硫酸生产工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">08. 氯碱工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">09. 尿素合成工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">10. 聚乙烯生产工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">11. PVC生产工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">12. 加氢裂化工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">13. 天然气处理工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">14. 环氧乙烷/乙二醇工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">15. 连续催化重整（CCR）</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">16. 蒸汽甲烷重整（SMR）制氢</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">17. 丙烯酸生产工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">18. 醋酸生产工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">19. 脱硫脱硝工艺</p>
+        <p style="font-size: 13px; color: #4b5563; line-height: 2; break-inside: avoid;">20. 煤制烯烃工艺(MTO)</p>
+      </section>
+    </section>
+
+    <!-- 分隔线 -->
+    <section style="text-align: center; margin: 25px 0;">
+      <span style="display: inline-block; width: 40px; height: 3px; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 2px;"></span>
+    </section>
+
+    <!-- 正文内容 -->
+
+    <!-- 第1个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          01
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            合成氨工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Ammonia Synthesis (Haber-Bosch)
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          合成氨是化学工业最重要的基础工艺之一，采用Haber-Bosch法将氮气和氢气在高温高压下通过催化剂合成氨气（NH₃）。该工艺每年全球产量超过1.5亿吨，主要用于化肥生产，是养活全球80亿人口的关键技术。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/01_合成氨工艺.jpg" alt="合成氨工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/01_合成氨工艺_3D.png" alt="合成氨工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第2个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          02
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            乙烯裂解工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Ethylene Steam Cracking
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          乙烯裂解是石油化工的龙头工艺，通过将石脑油或乙烷在800-900°C高温下蒸汽裂解，生产乙烯、丙烯等基础有机化工原料。乙烯产量是衡量一个国家石化工业水平的重要标志。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/02_乙烯裂解工艺.jpg" alt="乙烯裂解工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/02_乙烯裂解工艺_3D.png" alt="乙烯裂解工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第3个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          03
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            常减压蒸馏工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Crude Oil Atmospheric/Vacuum Distillation
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          常减压蒸馏是炼油工业的第一道工序，利用原油中各组分沸点不同的原理，在常压和减压条件下将原油分离为汽油、煤油、柴油、润滑油及重质渣油等馏分。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/03_常减压蒸馏工艺.jpg" alt="常减压蒸馏工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/03_常减压蒸馏工艺_3D.png" alt="常减压蒸馏工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第4个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          04
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            催化裂化工艺(FCC)
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Fluid Catalytic Cracking (FCC)
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          催化裂化（FCC）是炼油工业最重要的二次加工工艺，使用微球催化剂将重质油在500°C左右裂化为汽油、柴油和液化气。全球约45%的汽油来自FCC装置。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/04_催化裂化工艺FCC.png" alt="催化裂化工艺(FCC) 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/04_催化裂化工艺FCC_3D.png" alt="催化裂化工艺(FCC) 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第5个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          05
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            煤气化工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Coal Gasification (IGCC)
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          煤气化是煤化工的核心技术，将煤炭在高温高压下与氧气和水蒸汽反应，生成以CO和H₂为主的合成气。合成气可进一步制备甲醇、合成氨、费托油品等化工产品。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/05_煤气化工艺.webp" alt="煤气化工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/05_煤气化工艺_3D.png" alt="煤气化工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第6个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          06
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            甲醇合成工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Methanol Synthesis
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          甲醇合成是C1化工的核心工艺，以合成气（CO/CO₂/H₂）为原料，通过铜基催化剂在5-10MPa、230-270°C下合成甲醇。甲醇既是重要的化工原料，也是新能源领域的热门燃料。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/06_甲醇合成工艺.jpg" alt="甲醇合成工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/06_甲醇合成工艺_3D.png" alt="甲醇合成工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第7个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          07
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            硫酸生产工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Sulfuric Acid Production (Contact Process)
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          硫酸生产采用接触法工艺，将硫磺或含硫矿石燃烧产生SO₂，经催化氧化为SO₃后吸收成酸。硫酸是化学工业之母，年产量超过2.6亿吨，广泛用于化肥、冶金、石油精炼等领域。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/07_硫酸生产工艺.jpg" alt="硫酸生产工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/07_硫酸生产工艺_3D.png" alt="硫酸生产工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第8个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          08
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            氯碱工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Chlor-Alkali Process
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          氯碱工艺通过电解饱和食盐水，同时生产烧碱（NaOH）、氯气（Cl₂）和氢气（H₂）三种重要化工产品。现代氯碱工业主要采用离子膜电解技术，能耗大幅降低。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/08_氯碱工艺.jpg" alt="氯碱工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/08_氯碱工艺_3D.png" alt="氯碱工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第9个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          09
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            尿素合成工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Urea Synthesis
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          尿素合成是将氨和二氧化碳在高温高压下反应，先生成氨基甲酸铵，再脱水生成尿素。尿素是全球用量最大的氮肥，含氮量46%，同时也是重要的化工中间体。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/09_尿素合成工艺.png" alt="尿素合成工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/09_尿素合成工艺_3D.png" alt="尿素合成工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第10个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          10
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            聚乙烯生产工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Polyethylene Production
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          聚乙烯生产是聚合物工业的代表性工艺，通过Ziegler-Natta催化剂或茂金属催化剂使乙烯聚合。按密度分为LDPE、LLDPE和HDPE三大类，广泛用于包装、管材和薄膜。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/10_聚乙烯生产工艺.jpg" alt="聚乙烯生产工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/10_聚乙烯生产工艺_3D.png" alt="聚乙烯生产工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第11个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          11
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            PVC生产工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            PVC (Polyvinyl Chloride) Production
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          PVC（聚氯乙烯）是全球第三大通用塑料，通过氯乙烯单体的悬浮聚合或乳液聚合生产。PVC可塑性强、耐腐蚀，广泛应用于建筑管材、电缆护套和医疗器械。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/11_PVC生产工艺.jpg" alt="PVC生产工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/11_PVC生产工艺_3D.png" alt="PVC生产工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第12个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          12
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            加氢裂化工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Hydrocracking
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          加氢裂化是在高氢压和催化剂存在下，将重质油裂化为轻质油品的工艺。与催化裂化相比，加氢裂化产品质量更高、硫含量更低，是生产清洁燃料的关键技术。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/12_加氢裂化工艺.jpeg" alt="加氢裂化工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/12_加氢裂化工艺_3D.png" alt="加氢裂化工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第13个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          13
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            天然气处理工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Natural Gas Processing
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          天然气处理是将井口天然气净化为商品气的工艺过程，主要包括脱水、脱硫、脱碳和NGL（天然气凝液）回收。处理后的管输天然气需满足含水量、硫化氢和热值等指标要求。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/13_天然气处理工艺.png" alt="天然气处理工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/13_天然气处理工艺_3D.png" alt="天然气处理工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第14个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          14
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            环氧乙烷/乙二醇工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Ethylene Oxide / Ethylene Glycol
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          环氧乙烷/乙二醇（EO/EG）工艺以乙烯和氧气为原料，通过银催化剂选择性氧化生成环氧乙烷，再水合生成乙二醇。乙二醇是聚酯纤维和防冻液的关键原料。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/14_环氧乙烷_乙二醇工艺.jpg" alt="环氧乙烷/乙二醇工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/14_环氧乙烷_乙二醇工艺_3D.png" alt="环氧乙烷/乙二醇工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第15个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          15
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            连续催化重整（CCR）
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Continuous Catalytic Reforming (CCR)
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          连续催化重整（CCR）是炼油和石化行业的核心工艺，以石脑油为原料，在铂铼或铂锡催化剂上进行脱氢环化反应，连续再生催化剂保持高活性。主要生产高辛烷值重整汽油和BTX芳烃（苯、甲苯、二甲苯），同时副产大量高纯氢气。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/15_连续催化重整（CCR）.jpeg" alt="连续催化重整（CCR） 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/15_连续催化重整（CCR）_3D.png" alt="连续催化重整（CCR） 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第16个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          16
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            蒸汽甲烷重整（SMR）制氢
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Hydrogen Production (Steam Methane Reforming)
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          蒸汽甲烷重整（SMR）是目前最主要的工业制氢工艺，天然气与蒸汽在镍催化剂上800-900°C下反应，经变换和PSA纯化后获得高纯氢气。全球95%的工业氢气来自此工艺。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/16_蒸汽甲烷重整（SMR）制氢.jpeg" alt="蒸汽甲烷重整（SMR）制氢 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/16_蒸汽甲烷重整（SMR）制氢_3D.png" alt="蒸汽甲烷重整（SMR）制氢 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第17个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          17
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            丙烯酸生产工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Acrylic Acid Production
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          丙烯酸生产采用丙烯两步氧化法：丙烯先在钼铋催化剂上氧化为丙烯醛，再在钼钒催化剂上氧化为丙烯酸。丙烯酸及其酯类是高吸水性树脂、涂料和粘合剂的重要原料。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/17_丙烯酸生产工艺.jpg" alt="丙烯酸生产工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/17_丙烯酸生产工艺_3D.png" alt="丙烯酸生产工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第18个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          18
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            醋酸生产工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Acetic Acid Production (Methanol Carbonylation)
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          醋酸生产主要采用甲醇羰基化法（Monsanto/Cativa工艺），以甲醇和CO在铑或铱催化剂作用下反应生成醋酸。该工艺选择性高、条件温和，是现代醋酸工业的主流技术。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/18_甲醇低压羰基化制备醋酸.jpg" alt="醋酸生产工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/18_醋酸生产工艺_3D.png" alt="醋酸生产工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第19个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          19
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            脱硫脱硝工艺
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Flue Gas Desulfurization & DeNOx (FGD/SCR)
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          烟气脱硫脱硝（FGD/SCR）是电厂和工业锅炉的核心环保工艺。脱硫采用石灰石-石膏湿法，脱硝采用选择性催化还原（SCR）技术，将SO₂和NOx排放降低95%以上。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/19_脱硫脱硝工艺.png" alt="脱硫脱硝工艺 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/19_脱硫脱硝工艺_3D.png" alt="脱硫脱硝工艺 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+    <!-- 第20个工艺 -->
+    <section style="margin-bottom: 40px;">
+      <section style="display: flex; align-items: center; margin-bottom: 12px;">
+        <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 14px; border-radius: 20px; margin-right: 10px; white-space: nowrap;">
+          20
+        </section>
+        <section style="flex: 1;">
+          <h2 style="margin: 0; padding: 0; font-size: 18px; color: #1a1a2e; line-height: 1.4; font-weight: bold;">
+            煤制烯烃工艺(MTO)
+          </h2>
+          <p style="margin: 2px 0 0 0; font-size: 13px; color: #6b7280; line-height: 1.3;">
+            Methanol-to-Olefins (MTO/CTO)
+          </p>
+        </section>
+      </section>
+
+      <section style="background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; border-left: 3px solid #3b82f6;">
+        <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.8; text-align: justify;">
+          煤制烯烃（MTO/CTO）是煤化工的标志性技术，先将煤气化制甲醇，再通过SAPO-34分子筛催化剂将甲醇转化为乙烯和丙烯。该技术实现了从煤炭到高附加值聚烯烃产品的跨越。
+        </p>
+      </section>
+
+      <section style="text-align: center; margin-bottom: 6px;">
+        <img src="./原图/20_煤制烯烃工艺MTO.jpeg" alt="煤制烯烃工艺(MTO) 原图" style="max-width: 100%; border-radius: 6px; border: 1px solid #e5e7eb;" />
+        <p style="font-size: 11px; color: #9ca3af; margin: 4px 0 14px 0;">▲ 原始P&ID/PFD</p>
+      </section>
+      <section style="text-align: center; margin-bottom: 8px;">
+        <img src="./生图/20_煤制烯烃工艺MTO_3D.png" alt="煤制烯烃工艺(MTO) 3D" style="max-width: 100%; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
+        <p style="font-size: 11px; color: #9ca3af; margin-top: 4px;">▲ AI 3D工业灰写实</p>
+      </section>
+
+      <section style="border-bottom: 1px dashed #e5e7eb; margin-top: 20px;"></section>
+    </section>
+
+
+    <!-- 结尾 -->
+    <section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 10px; padding: 24px 20px; text-align: center; margin-top: 30px;">
+      <p style="color: #94a3b8; font-size: 14px; line-height: 1.8; margin-bottom: 12px;">
+        以上20种化工核心工艺流程图均由<br/>
+        <strong style="color: #818cf8;">AI 3D可视化引擎</strong> 自动渲染生成
+      </p>
+      <p style="color: #64748b; font-size: 12px; line-height: 1.6;">
+        风格：工业灰写实 | 分辨率：4K
+      </p>
+      <section style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #334155;">
+        <p style="color: #475569; font-size: 12px;">
+          🏭 AI3DTU · 流程行业技术可视化
+        </p>
+      </section>
+    </section>
+
+    <!-- 版权 -->
+    <section style="text-align: center; margin-top: 20px; padding: 10px;">
+      <p style="font-size: 11px; color: #d1d5db;">
+        © AI3DTU · 流程行业技术可视化
+      </p>
+    </section>
+
+  </section>
+</body>
+</html>
